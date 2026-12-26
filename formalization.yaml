@@ -1,0 +1,52 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 22 Disproof in Lean 4"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the disproof of Written on the
+    Wall II Conjecture 22 (WrittenOnTheWallII.GraphConjecture22.conjecture22):
+    exhibits a 42-vertex connected graph with periphery B = {0, 1},
+    dist_avg(B, V) = 84/41 (so ceil(2 * avgB) = 5), and average distance
+    718/287 (so ceil(2 * averageDistance) = 6). Matches
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C35"]
+
+sources:
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 22"
+    authors: ["Ermelinda DeLaViña"]
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: "Conjecture 22 of the Written on the Wall II register of Graffiti.pc conjectures, closed by counterexample."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture22.conjecture22, SimpleGraph.maxEccentricityVertices, and SimpleGraph.averageDistance verbatim."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
+
+status:
+  sorry_count: 0
+  axioms_verified: true
+  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+build:
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  command: "lake build"
+
+automation:
+  assisted: true
+  tools: ["Gemini"]
