@@ -1,52 +1,81 @@
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Written on the Wall II Conjecture 22 Disproof in Lean 4"
-  description: >-
-    Unconditional Lean 4.36.0 formalization of the disproof of Written on the
-    Wall II Conjecture 22 (WrittenOnTheWallII.GraphConjecture22.conjecture22):
-    exhibits a 42-vertex connected graph with periphery B = {0, 1},
-    dist_avg(B, V) = 84/41 (so ceil(2 * avgB) = 5), and average distance
-    718/287 (so ceil(2 * averageDistance) = 6). Matches
-    FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean in
-    google-deepmind/formal-conjectures.
-  authors: ["洪浩淼 (Hong Haomiao)"]
-  license: "Apache-2.0"
-  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
-
+  name: Written on the Wall II Conjecture 22 Disproof in Lean 4
+  description: 'Unconditional Lean 4.36.0 formalization of the disproof of Written on the Wall II Conjecture
+    22 (WrittenOnTheWallII.GraphConjecture22.conjecture22): exhibits a 42-vertex connected graph with
+    periphery B = {0, 1}, dist_avg(B, V) = 84/41 (so ceil(2 * avgB) = 5), and average distance 718/287
+    (so ceil(2 * averageDistance) = 6). Matches FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean
+    in google-deepmind/formal-conjectures.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C12", "05C35"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C12
+  - 05C35
 sources:
-  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 22"
-    authors: ["Ermelinda DeLaViña"]
-    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
-    type: "website"
-    relationship: formalizes
-    author_endorsement: not-contacted
-    note: "Conjecture 22 of the Written on the Wall II register of Graffiti.pc conjectures, closed by counterexample."
-  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean)"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
-    type: "repository"
-    relationship: adapts
-    note: "Reference Formal Conjectures statement; Challenge.lean mirrors WrittenOnTheWallII.GraphConjecture22.conjecture22, SimpleGraph.maxEccentricityVertices, and SimpleGraph.averageDistance verbatim."
-
+- title: Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 22
+  authors:
+  - Ermelinda DeLaViña
+  location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  type: other
+  relationship: background
+  author_endorsement: not-contacted
+  note: Conjecture 22 of the Written on the Wall II register of Graffiti.pc conjectures, closed by counterexample.
+- title: google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean
+  type: other
+  relationship: adapts
+  note: The upstream docstring includes the mathematical argument or counterexample for the statement
+    formalized here.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
-    relationship: adapts
-    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean
+  relationship: adapts
+  note: Source of the Lean statement and notation for WrittenOnTheWallII.GraphConjecture22.conjecture22.
 status:
+  scope: 'Unconditional Lean 4.36.0 formalization of the disproof of Written on the Wall II Conjecture
+    22 (WrittenOnTheWallII.GraphConjecture22.conjecture22): exhibits a 42-vertex connected graph with
+    periphery B = {0, 1}, dist_avg(B, V) = 84/41 (so ceil(2 * avgB) = 5), and average distance 718/287
+    (so ceil(2 * averageDistance) = 6). Matches FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean
+    in google-deepmind/formal-conjectures.'
   sorry_count: 0
-  axioms_verified: true
-  permitted_axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 build:
-  lean_toolchain: "leanprover/lean4:v4.36.0"
-  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-  command: "lake build"
-
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build
 automation:
-  assisted: true
-  tools: ["Gemini"]
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development and debugging
+    tool_setup: Lean 4.36.0 with Mathlib, Lake and automated axiom checks.
+  notes: Hong Haomiao (洪浩淼, @dumbjack) directed the project and maintains this repository. Gemini Neon
+    generated and debugged the Lean proofs. Codex reviewed the submission metadata and ran automated checks.
+    No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: 'Recompiled Challenge and Solution with Lean 4.36.0. Compared fully printed target types and
+    checked each Solution theorem with #print axioms. The intentional placeholders in Challenge are outside
+    the solution audit.'
+alignment:
+  namespace: WrittenOnTheWallII.GraphConjecture22
+  statements:
+  - source: FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean
+    lean: WrittenOnTheWallII.GraphConjecture22.conjecture22
+    module: Solution
+    status: complete
+fidelity:
+  divergences: The target statements match the named Formal Conjectures declarations. Supporting definitions
+    are local to the Lean project.

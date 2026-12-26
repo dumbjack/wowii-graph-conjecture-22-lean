@@ -36,6 +36,8 @@ lake build
 - Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 - `pp.all` signature and shared-definition comparison between `Challenge` and `Solution`: 0 diff.
 
-## Author
+## Contributions
 
 洪浩淼 (Hong Haomiao)
+
+Hong Haomiao directed the project and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Codex reviewed the metadata, recompiled the Lean files and checked the target signatures and axioms. The intentional placeholders in `Challenge.lean` specify the comparison targets.
